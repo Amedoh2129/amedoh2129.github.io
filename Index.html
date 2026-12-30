@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>HKYGLOBAL - Gift Box Demo</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111;
+  border-bottom: 1px solid #bd922e;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #e9bd53;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.balances {
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #e9bd53;
+}
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(145deg,#191306,#080808);
+}
+
+.hero h1 {
+  color: #e9bd53;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.demo-label {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 14px;
+  border: 1px solid #bd922e;
+  color: #e9bd53;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.container {
+  width: 92%;
+  max-width: 850px;
+  margin: 25px auto;
+}
+
+.section-title {
+  color: #e9bd53;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.box-card {
+  background: linear-gradient(145deg,#1b1b1b,#101010);
+  border: 1px solid #8f6b24;
+  border-radius: 12px;
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.gift {
+  font-size: 55px;
+  margin: 12px 0;
+}
+
+.box-card h3 {
+  color: #e9bd53;
+  margin-bottom: 10px;
+}
+
+.box-card p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 7px 0;
+}
+
+.price {
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: bold;
+}
+
+button {
+  background: linear-gradient(135deg,#f1d17c,#ad7c20);
+  color: #111;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+  width: 100%;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.info {
+  background: #151515;
+  border-left: 3px solid #c79c39;
+  padding: 15px;
+  border-radius: 7px;
+  margin-top: 25px;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.history {
+  margin-top: 30px;
+  background: #121212;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.history h3 {
+  color: #e9bd53;
+  margin-bottom: 15px;
+}
+
+.history-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #292929;
+  font-size: 12px;
+  color: #ccc;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+footer {
+  border-top: 1px solid #333;
+  padding: 25px 10px;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  margin-top: 35px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  background: #171717;
+  border: 1px solid #bd922e;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.modal-content h2 {
+  color: #e9bd53;
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.modal-content .gift {
+  font-size: 65px;
+}
+
+.close-btn {
+  background: #333;
+  color: white;
+}
+
+@media(max-width:400px) {
+  .logo {font-size:17px;}
+  .balances {font-size:10px;}
+  .boxes {gap:9px;}
+  .box-card {padding:15px 8px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HKYGLOBAL</div>
+
+  <div class="balances">
+    <div id="usdtBalance">0.00 USDT</div>
+    <div id="bnbBalance">0.00 BNB</div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>WELCOME TO HKYGLOBAL</h1>
+  <p>Discover exciting gift boxes and enjoy a fun demo experience.</p>
+  <span class="demo-label">DEMO PLATFORM · NO REAL PAYMENTS</span>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">🎁 Choose Your Gift Box</h2>
+
+  <div class="boxes">
+
+    <div class="box-card">
+      <div class="gift">🎁</div>
+      <h3>Bronze Box</h3>
+      <p>Starter demo box</p>
+      <p class="price">100 Demo Points</p>
+      <button onclick="openBox('Bronze Box',100)">Open Box</button>
+    </div>
+
+    <div class="box-card">
+      <div class="gift">🎁</div>
+      <h3>Silver Box</h3>
+      <p>Silver demo box</p>
+      <p class="price">250 Demo Points</p>
+      <button onclick="openBox('Silver Box',250)">Open Box</button>
+    </div>
+
+    <div class="box-card">
+      <div class="gift">🎁</div>
+      <h3>Gold Box</h3>
+      <p>Gold demo box</p>
+      <p class="price">500 Demo Points</p>
+      <button onclick="openBox('Gold Box',500)">Open Box</button>
+    </div>
+
+    <div class="box-card">
+      <div class="gift">🎁</div>
+      <h3>Diamond Box</h3>
+      <p>Premium demo box</p>
+      <p class="price">1,000 Demo Points</p>
+      <button onclick="openBox('Diamond Box',1000)">Open Box</button>
+    </div>
+
+  </div>
+
+  <div class="info">
+    <strong style="color:#e9bd53">How the demo works</strong><br>
+    This is a demonstration website. Box actions use free demo points.
+    No deposits, purchases, cryptocurrency transfers, or withdrawals
+    are supported. The USDT and BNB displays are demonstration balances.
+  </div>
+
+  <div class="history">
+    <h3>Recent Activity</h3>
+    <div id="historyList">
+      <p style="color:#777;font-size:13px;">No activity yet.</p>
+    </div>
+  </div>
+
+</main>
+
+<div class="modal" id="resultModal">
+  <div class="modal-content">
+    <div class="gift">🎉</div>
+    <h2 id="resultTitle">Box Opened!</h2>
+    <p id="resultMessage"></p>
+    <button onclick="closeModal()">Continue</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 HKYGLOBAL. All Rights Reserved.</p>
+  <p style="margin-top:8px;">Demo website for educational purposes only.</p>
+</footer>
+
+<script>
+const DEMO_POINTS_START = 2000;
+
+let demoPoints = DEMO_POINTS_START;
+
+function updateBalances() {
+  document.getElementById("usdtBalance").textContent =
+    "0.00 USDT";
+
+  document.getElementById("bnbBalance").textContent =
+    "0.00 BNB";
+}
+
+function openBox(name, cost) {
+
+  if (demoPoints < cost) {
+    showModal(
+      "Not Enough Demo Points",
+      "You do not have enough demo points for this box. This demo does not accept payments."
+    );
+    return;
+  }
+
+  demoPoints -= cost;
+
+  const messages = [
+    "You received a demo reward of 50 points!",
+    "You received a demo reward of 100 points!",
+    "You received a demo reward of 150 points!",
+    "You received a demo reward of 200 points!"
+  ];
+
+  const rewardIndex = Math.floor(Math.random() * messages.length);
+  const rewardAmounts = [50,100,150,200];
+  const reward = rewardAmounts[rewardIndex];
+
+  demoPoints += reward;
+
+  showModal(
+    "Congratulations!",
+    name + " opened successfully! " +
+    messages[rewardIndex] +
+    " Your remaining demo points: " + demoPoints
+  );
+
+  addHistory(name, reward);
+}
+
+function showModal(title,message) {
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+  document.getElementById("resultModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("resultModal").style.display = "none";
+}
+
+function addHistory(box,reward) {
+
+  const history = document.getElementById("historyList");
+
+  if (history.querySelector("p")) {
+    history.innerHTML = "";
+  }
+
+  const item = document.createElement("div");
+  item.className = "history-item";
+
+  const left = document.createElement("span");
+  left.textContent = box + " opened";
+
+  const right = document.createElement("span");
+  right.textContent = "+" + reward + " demo points";
+  right.style.color = "#e9bd53";
+
+  item.appendChild(left);
+  item.appendChild(right);
+
+  history.prepend(item);
+}
+
+updateBalances();
+</script>
+
+</body>
+</html>
