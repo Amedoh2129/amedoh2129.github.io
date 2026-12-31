@@ -1,412 +1,974 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>HKYGLOBAL - Gift Box Demo</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HKYGLOBAL — Digital Rewards (Preview)</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #12161c;
+      --panel2: #171c23;
+      --line: #262d36;
+      --text: #f4f5f6;
+      --muted: #98a1ad;
+      --gold: #f0b90b;
+      --gold2: #ffda63;
+      --green: #39c98a;
+      --red: #ff7272;
+      --font: 'DM Sans', sans-serif;
+      --display: 'Space Grotesk', sans-serif;
+    }
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .gold { color: var(--gold); }
 
-body {
-  background: #080808;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
+    /* Topbar */
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(5vw, 22px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      position: sticky;
+      top: 0;
+      background: rgba(11,13,16,.92);
+      backdrop-filter: blur(16px);
+      z-index: 5;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 18px var(--display);
+      letter-spacing: .04em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #101216;
+      font: 700 20px var(--display);
+      box-shadow: 0 5px 22px #f0b90b30;
+    }
+    .topbar nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      color: #c0c5cc;
+    }
+    .topbar nav > a:hover, .text-link:hover { color: var(--gold); }
 
-header {
-  background: #111;
-  border-bottom: 1px solid #bd922e;
-  padding: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 11px 17px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #171717; }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover, .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: #3a424c;
+      color: var(--text);
+    }
+    .btn-large { padding: 15px 21px; }
+    .full { width: 100%; }
 
-.logo {
-  color: #e9bd53;
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
+    /* Hero */
+    .hero {
+      max-width: 1180px;
+      margin: auto;
+      padding: 100px 26px 80px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 40px;
+      min-height: 570px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .19em;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 12px #39c98a88;
+    }
+    .hero h1 {
+      font: 700 clamp(42px,5.5vw,68px)/1.08 var(--display);
+      letter-spacing: -.055em;
+      margin: 22px 0;
+    }
+    .hero-copy > p {
+      max-width: 510px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-top: 29px;
+    }
+    .text-link { font-size: 13px; font-weight: 700; }
+    .trust-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+      color: #aeb6c0;
+      font-size: 11px;
+    }
 
-.balances {
-  text-align: right;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #e9bd53;
-}
+    /* Hero art */
+    .hero-art {
+      height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .orbit {
+      position: absolute;
+      border: 1px solid #f0b90b20;
+      border-radius: 50%;
+      transform: rotate(-25deg);
+    }
+    .orbit-one { width: 390px; height: 210px; }
+    .orbit-two { width: 310px; height: 340px; transform: rotate(55deg); }
+    .hero-cube {
+      width: 220px;
+      height: 220px;
+      position: relative;
+      transform: rotate(-8deg);
+      filter: drop-shadow(0 25px 50px #000);
+    }
+    .cube-top {
+      position: absolute;
+      top: 0; left: 35px;
+      width: 150px; height: 70px;
+      background: linear-gradient(140deg,#ffe58a,#c18a00);
+      clip-path: polygon(50% 0,100% 40%,50% 100%,0 40%);
+      display: grid;
+      place-items: center;
+      color: #372700;
+      font: 700 44px var(--display);
+    }
+    .cube-face {
+      position: absolute;
+      top: 65px; left: 35px;
+      width: 150px; height: 145px;
+      background: linear-gradient(110deg,#e8ae0b,#926300);
+      clip-path: polygon(0 0,50% 25%,50% 100%,0 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #382900;
+      font: 700 23px var(--display);
+      padding-top: 10px;
+    }
+    .cube-face span {
+      font: 700 9px var(--font);
+      letter-spacing: .22em;
+    }
+    .cube-shine {
+      position: absolute;
+      top: 65px; right: 35px;
+      width: 75px; height: 145px;
+      background: linear-gradient(130deg,#f8d45e,#b77d00);
+      clip-path: polygon(0 0,100% 0,100% 75%,0 100%);
+    }
+    .float-tag {
+      position: absolute;
+      background: #191e25;
+      border: 1px solid #353c45;
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 9px;
+      letter-spacing: .12em;
+      box-shadow: 0 10px 30px #0008;
+    }
+    .float-tag b { color: var(--gold); margin-left: 9px; }
+    .tag-top { top: 65px; right: 0; }
+    .tag-bottom {
+      bottom: 58px; left: 4px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
 
-.hero {
-  text-align: center;
-  padding: 35px 15px;
-  background: linear-gradient(145deg,#191306,#080808);
-}
+    /* Notice */
+    .notice {
+      max-width: 1128px;
+      margin: 0 auto 25px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      background: #17170f;
+      border: 1px solid #5b491a;
+      border-radius: 9px;
+      color: #c7c0a9;
+      font-size: 12px;
+    }
+    .notice p { margin: 0; }
+    .notice b { color: #f2d77a; }
+    .notice-icon {
+      border: 1px solid #9a7718;
+      color: var(--gold);
+      width: 20px; height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 12px;
+      flex: none;
+    }
 
-.hero h1 {
-  color: #e9bd53;
-  font-size: 28px;
-  margin-bottom: 12px;
-}
+    /* Sections */
+    .section, .how-section {
+      max-width: 1128px;
+      margin: auto;
+      padding: 78px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+    .section-head h2, .bottom-cta h2 {
+      font: 700 34px var(--display);
+      letter-spacing: -.04em;
+      margin: 8px 0 0;
+    }
+    .section-note { font-size: 11px; color: var(--muted); }
 
-.hero p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.6;
-}
+    /* Products */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+    .product-card {
+      background: linear-gradient(150deg,#171c23,#11151a);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card.featured {
+      border-color: #b88b11;
+      box-shadow: 0 15px 50px #0003;
+    }
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .product-symbol {
+      width: 43px; height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #f0b90b16;
+      color: var(--gold);
+      font-size: 23px;
+    }
+    .popular {
+      font-size: 9px;
+      letter-spacing: .13em;
+      color: #151515;
+      background: var(--gold);
+      border-radius: 20px;
+      padding: 5px 9px;
+      font-weight: 800;
+    }
+    .product-tier {
+      font-size: 9px;
+      letter-spacing: .17em;
+      color: var(--gold);
+      margin-top: 24px;
+    }
+    .product-card h3 {
+      font: 700 22px var(--display);
+      margin: 7px 0;
+    }
+    .tagline {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 35px;
+    }
+    .price {
+      font: 700 30px var(--display);
+      margin: 20px 0;
+    }
+    .price small {
+      font: 400 10px var(--font);
+      color: var(--muted);
+    }
+    .reward-box {
+      border-top: 1px solid var(--line);
+      padding: 17px 0 20px;
+      min-height: 142px;
+    }
+    .reward-label {
+      display: block;
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: .13em;
+      margin-bottom: 9px;
+    }
+    .reward-box > b { font-size: 13px; }
+    .reward-box p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
 
-.demo-label {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 7px 14px;
-  border: 1px solid #bd922e;
-  color: #e9bd53;
-  border-radius: 20px;
-  font-size: 11px;
-}
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+    .steps article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 24px;
+    }
+    .steps article > span {
+      color: var(--gold);
+      font: 700 12px var(--display);
+    }
+    .steps h3 {
+      font: 600 17px var(--display);
+      margin: 18px 0 7px;
+    }
+    .steps p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
 
-.container {
-  width: 92%;
-  max-width: 850px;
-  margin: 25px auto;
-}
+    /* Bottom CTA */
+    .bottom-cta {
+      max-width: 1128px;
+      margin: 10px auto 90px;
+      padding: 30px 34px;
+      border: 1px solid #4d401b;
+      border-radius: 12px;
+      background: linear-gradient(100deg,#211b0d,#14171a);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bottom-cta h2 { font-size: 25px; }
 
-.section-title {
-  color: #e9bd53;
-  font-size: 20px;
-  margin-bottom: 18px;
-}
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px max(5vw,22px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    footer .brand { color: var(--text); font-size: 14px; }
+    .footer-note { color: #69727d; }
 
-.boxes {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-}
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #000b;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow: auto;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal {
+      width: min(100%,430px);
+      background: #151a20;
+      border: 1px solid #343c47;
+      border-radius: 14px;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 30px 100px #000b;
+    }
+    .modal-wide { width: min(100%,760px); }
+    .modal-close {
+      position: absolute;
+      right: 17px; top: 12px;
+      border: 0;
+      background: none;
+      color: #aab2bc;
+      font-size: 27px;
+      cursor: pointer;
+    }
+    .modal h2 {
+      font: 700 27px var(--display);
+      margin: 8px 0;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .modal form {
+      display: grid;
+      gap: 15px;
+      margin-top: 23px;
+    }
+    .modal label {
+      display: grid;
+      gap: 7px;
+      font-size: 11px;
+      color: #c4cbd3;
+    }
+    .modal input {
+      width: 100%;
+      padding: 12px;
+      background: #0d1116;
+      border: 1px solid #343c47;
+      border-radius: 7px;
+      color: white;
+      outline: none;
+    }
+    .modal input:focus { border-color: var(--gold); }
+    .switch-auth {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin: 19px 0 0;
+    }
+    .link-button {
+      border: 0;
+      background: none;
+      color: var(--gold);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .form-message { font-size: 11px; color: var(--red); }
 
-.box-card {
-  background: linear-gradient(145deg,#1b1b1b,#101010);
-  border: 1px solid #8f6b24;
-  border-radius: 12px;
-  padding: 20px 12px;
-  text-align: center;
-}
+    /* Account */
+    .account-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .subheading {
+      font: 600 15px var(--display);
+      margin: 24px 0 12px;
+    }
+    .orders-list { display: grid; gap: 9px; }
+    .order-row, .admin-order {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px;
+      background: #0f1318;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .order-row > div:first-child { min-width: 0; }
+    .order-row b { font-size: 12px; }
+    .order-row span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+    .order-side { text-align: right; white-space: nowrap; }
+    .order-reward {
+      font-size: 11px;
+      color: #b6c0ca;
+      line-height: 1.6;
+    }
+    .status {
+      display: inline-block !important;
+      font-size: 9px !important;
+      letter-spacing: .08em;
+      font-weight: 800;
+      margin-top: 5px;
+    }
+    .status.paid { color: var(--green); }
+    .status.pending { color: var(--gold); }
+    .status.failed { color: var(--red); }
 
-.gift {
-  font-size: 55px;
-  margin: 12px 0;
-}
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%,20px);
+      opacity: 0;
+      pointer-events: none;
+      background: #202832;
+      border: 1px solid #3b4653;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 20;
+      transition: .25s;
+      max-width: 90vw;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
 
-.box-card h3 {
-  color: #e9bd53;
-  margin-bottom: 10px;
-}
+    body.modal-open { overflow: hidden; }
 
-.box-card p {
-  color: #aaa;
-  font-size: 12px;
-  margin: 7px 0;
-}
-
-.price {
-  color: #fff !important;
-  font-size: 15px !important;
-  font-weight: bold;
-}
-
-button {
-  background: linear-gradient(135deg,#f1d17c,#ad7c20);
-  color: #111;
-  border: none;
-  padding: 11px 15px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 12px;
-  width: 100%;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.info {
-  background: #151515;
-  border-left: 3px solid #c79c39;
-  padding: 15px;
-  border-radius: 7px;
-  margin-top: 25px;
-  color: #aaa;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.history {
-  margin-top: 30px;
-  background: #121212;
-  border: 1px solid #333;
-  border-radius: 10px;
-  padding: 15px;
-}
-
-.history h3 {
-  color: #e9bd53;
-  margin-bottom: 15px;
-}
-
-.history-item {
-  padding: 12px 0;
-  border-bottom: 1px solid #292929;
-  font-size: 12px;
-  color: #ccc;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-footer {
-  border-top: 1px solid #333;
-  padding: 25px 10px;
-  text-align: center;
-  color: #777;
-  font-size: 12px;
-  margin-top: 35px;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.85);
-  z-index: 20;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.modal-content {
-  width: 100%;
-  max-width: 350px;
-  text-align: center;
-  background: #171717;
-  border: 1px solid #bd922e;
-  padding: 25px;
-  border-radius: 12px;
-}
-
-.modal-content h2 {
-  color: #e9bd53;
-  margin-bottom: 15px;
-}
-
-.modal-content p {
-  color: #ccc;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.modal-content .gift {
-  font-size: 65px;
-}
-
-.close-btn {
-  background: #333;
-  color: white;
-}
-
-@media(max-width:400px) {
-  .logo {font-size:17px;}
-  .balances {font-size:10px;}
-  .boxes {gap:9px;}
-  .box-card {padding:15px 8px;}
-}
-</style>
+    /* Responsive */
+    @media(max-width:900px) {
+      .hero { padding-top: 70px; grid-template-columns: 1fr .8fr; }
+      .section, .how-section, .notice, .bottom-cta {
+        margin-left: 22px; margin-right: 22px;
+      }
+    }
+    @media(max-width:680px) {
+      .topbar { height: 67px; }
+      .topbar nav { gap: 12px; }
+      .topbar nav > a { display: none; }
+      .topbar .btn { padding: 9px 12px; font-size: 11px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 70px 23px 35px;
+        gap: 0;
+      }
+      .hero h1 { font-size: 48px; }
+      .hero-art { height: 280px; }
+      .hero-cube { transform: scale(.78) rotate(-8deg); }
+      .tag-top { right: 5px; top: 20px; }
+      .tag-bottom { bottom: 25px; }
+      .section, .how-section { padding: 55px 0; }
+      .section-head {
+        align-items: start;
+        gap: 12px;
+        flex-direction: column;
+      }
+      .product-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .bottom-cta {
+        margin-bottom: 60px;
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+      }
+      .bottom-cta h2 { font-size: 22px; }
+      footer { gap: 14px; flex-wrap: wrap; }
+      .footer-note { width: 100%; }
+      .modal { padding: 25px 20px; }
+      .order-row { flex-direction: column; }
+      .order-side {
+        text-align: left;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .order-side .status { margin: 0; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">HKYGLOBAL</div>
-
-  <div class="balances">
-    <div id="usdtBalance">0.00 USDT</div>
-    <div id="bnbBalance">0.00 BNB</div>
-  </div>
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark">H</span>
+    <span>HKY<span class="gold">GLOBAL</span></span>
+  </a>
+  <nav>
+    <a href="#packages">Packages</a>
+    <a href="#how">How it works</a>
+    <button class="btn btn-ghost" id="accountBtn">Sign in</button>
+    <button class="btn btn-gold" id="ordersBtn" hidden>My account</button>
+  </nav>
 </header>
 
-<section class="hero">
-  <h1>WELCOME TO HKYGLOBAL</h1>
-  <p>Discover exciting gift boxes and enjoy a fun demo experience.</p>
-  <span class="demo-label">DEMO PLATFORM · NO REAL PAYMENTS</span>
-</section>
-
-<main class="container">
-
-  <h2 class="section-title">🎁 Choose Your Gift Box</h2>
-
-  <div class="boxes">
-
-    <div class="box-card">
-      <div class="gift">🎁</div>
-      <h3>Bronze Box</h3>
-      <p>Starter demo box</p>
-      <p class="price">100 Demo Points</p>
-      <button onclick="openBox('Bronze Box',100)">Open Box</button>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="live-dot"></span>
+        DIGITAL BUNDLES · CRYPTO PAYMENTS
+      </div>
+      <h1>
+        Unlock your next<br>
+        <span class="gold">digital advantage.</span>
+      </h1>
+      <p>
+        Choose a package, pay with BNB, USDT or ETH,
+        and receive your fixed digital benefits after
+        payment confirmation. No mystery odds.
+        No cash-prize promises.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-large" href="#packages">
+          Explore packages <span>↗</span>
+        </a>
+        <a class="text-link" href="#how">How it works <span>→</span></a>
+      </div>
+      <div class="trust-row">
+        <span>✓ Fixed rewards</span>
+        <span>✓ Crypto checkout</span>
+        <span>✓ Order history</span>
+      </div>
     </div>
 
-    <div class="box-card">
-      <div class="gift">🎁</div>
-      <h3>Silver Box</h3>
-      <p>Silver demo box</p>
-      <p class="price">250 Demo Points</p>
-      <button onclick="openBox('Silver Box',250)">Open Box</button>
+    <div class="hero-art">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="hero-cube">
+        <div class="cube-top">H</div>
+        <div class="cube-face">
+          HKY
+          <span>GLOBAL</span>
+        </div>
+        <div class="cube-shine"></div>
+      </div>
+      <div class="float-tag tag-top">DIGITAL ACCESS <b>+</b></div>
+      <div class="float-tag tag-bottom">
+        <span class="live-dot"></span>
+        FIXED BENEFITS
+      </div>
     </div>
+  </section>
 
-    <div class="box-card">
-      <div class="gift">🎁</div>
-      <h3>Gold Box</h3>
-      <p>Gold demo box</p>
-      <p class="price">500 Demo Points</p>
-      <button onclick="openBox('Gold Box',500)">Open Box</button>
+  <section class="notice">
+    <span class="notice-icon">i</span>
+    <p>
+      <b>Transparent rewards:</b>
+      Each package lists its exact digital benefits before checkout.
+      Payments are confirmed via NowPayments before an order
+      is marked paid or benefits are issued.
+    </p>
+  </section>
+
+  <section class="section" id="packages">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">CHOOSE YOUR PACKAGE</div>
+        <h2>Digital bundles</h2>
+      </div>
+      <span class="section-note">One-time purchase · Fixed contents · Pay with crypto</span>
     </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
 
-    <div class="box-card">
-      <div class="gift">🎁</div>
-      <h3>Diamond Box</h3>
-      <p>Premium demo box</p>
-      <p class="price">1,000 Demo Points</p>
-      <button onclick="openBox('Diamond Box',1000)">Open Box</button>
+  <section class="how-section" id="how">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">SIMPLE & TRANSPARENT</div>
+        <h2>How it works</h2>
+      </div>
     </div>
-
-  </div>
-
-  <div class="info">
-    <strong style="color:#e9bd53">How the demo works</strong><br>
-    This is a demonstration website. Box actions use free demo points.
-    No deposits, purchases, cryptocurrency transfers, or withdrawals
-    are supported. The USDT and BNB displays are demonstration balances.
-  </div>
-
-  <div class="history">
-    <h3>Recent Activity</h3>
-    <div id="historyList">
-      <p style="color:#777;font-size:13px;">No activity yet.</p>
+    <div class="steps">
+      <article>
+        <span>01</span>
+        <h3>Choose a bundle</h3>
+        <p>Review the exact price and digital benefits before placing an order.</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h3>Pay with crypto</h3>
+        <p>Checkout is handled by NowPayments. Pay with BNB, USDT or ETH.</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h3>Get your benefits</h3>
+        <p>Our server verifies the payment and adds the listed fixed benefits to your account.</p>
+      </article>
     </div>
-  </div>
+  </section>
 
+  <section class="bottom-cta">
+    <div>
+      <div class="eyebrow">YOUR DIGITAL TOOLKIT STARTS HERE</div>
+      <h2>Clear packages. Clear benefits.</h2>
+    </div>
+    <a class="btn btn-gold" href="#packages">View packages →</a>
+  </section>
 </main>
 
-<div class="modal" id="resultModal">
-  <div class="modal-content">
-    <div class="gift">🎉</div>
-    <h2 id="resultTitle">Box Opened!</h2>
-    <p id="resultMessage"></p>
-    <button onclick="closeModal()">Continue</button>
-  </div>
-</div>
-
 <footer>
-  <p>© 2026 HKYGLOBAL. All Rights Reserved.</p>
-  <p style="margin-top:8px;">Demo website for educational purposes only.</p>
+  <a class="brand" href="#">
+    <span class="brand-mark">H</span>
+    <span>HKY<span class="gold">GLOBAL</span></span>
+  </a>
+  <p>© <span id="year"></span> HKYGLOBAL. All rights reserved.</p>
+  <span class="footer-note">Digital products · Crypto payments · Preview mode</span>
 </footer>
 
+<!-- Auth Modal -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <section class="modal">
+    <button class="modal-close" data-close="authModal">×</button>
+    <div class="eyebrow">CUSTOMER ACCOUNT</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="muted" id="authSubtitle">Sign in to view your orders and digital benefits.</p>
+    <form id="authForm">
+      <label id="nameWrap" hidden>
+        Full name
+        <input name="name" autocomplete="name" minlength="2" maxlength="80">
+      </label>
+      <label>
+        Email address
+        <input name="email" type="email" required autocomplete="email">
+      </label>
+      <label>
+        Password
+        <input name="password" type="password" required minlength="12" autocomplete="current-password">
+      </label>
+      <button class="btn btn-gold full" id="authSubmit">Sign in</button>
+    </form>
+    <p class="switch-auth" id="authSwitch">
+      New here?
+      <button type="button" class="link-button" id="switchAuth">Create an account</button>
+    </p>
+    <p class="form-message" id="authMessage"></p>
+  </section>
+</div>
+
+<!-- Account Modal -->
+<div class="modal-backdrop" id="accountModal" hidden>
+  <section class="modal modal-wide">
+    <button class="modal-close" data-close="accountModal">×</button>
+    <div class="eyebrow">YOUR HKYGLOBAL SPACE</div>
+    <h2>My account</h2>
+    <div class="account-top">
+      <div>
+        <b id="accountName">Demo User</b>
+        <p class="muted" id="accountEmail">demo@example.com</p>
+      </div>
+      <button class="btn btn-ghost" id="logoutBtn">Sign out</button>
+    </div>
+    <h3 class="subheading">Your orders & benefits</h3>
+    <div id="ordersList" class="orders-list">
+      <p class="muted">No orders yet (this is a preview).</p>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const DEMO_POINTS_START = 2000;
-
-let demoPoints = DEMO_POINTS_START;
-
-function updateBalances() {
-  document.getElementById("usdtBalance").textContent =
-    "0.00 USDT";
-
-  document.getElementById("bnbBalance").textContent =
-    "0.00 BNB";
-}
-
-function openBox(name, cost) {
-
-  if (demoPoints < cost) {
-    showModal(
-      "Not Enough Demo Points",
-      "You do not have enough demo points for this box. This demo does not accept payments."
-    );
-    return;
-  }
-
-  demoPoints -= cost;
-
-  const messages = [
-    "You received a demo reward of 50 points!",
-    "You received a demo reward of 100 points!",
-    "You received a demo reward of 150 points!",
-    "You received a demo reward of 200 points!"
+  // ========== PREVIEW DATA ==========
+  const products = [
+    {
+      id: 'starter',
+      name: 'Starter Box',
+      tagline: 'A clear, fixed digital starter bundle',
+      price_minor: 1500,
+      currency: 'USD',
+      reward_title: 'Starter Digital Pack',
+      reward_description: 'Access to three downloadable learning guides and a personal order record.'
+    },
+    {
+      id: 'pro',
+      name: 'Pro Vault Box',
+      tagline: 'A larger fixed digital toolkit',
+      price_minor: 4500,
+      currency: 'USD',
+      reward_title: 'Pro Digital Bundle',
+      reward_description: 'Access to eight practical templates and a 30-day digital membership.'
+    },
+    {
+      id: 'elite',
+      name: 'Elite Digital Box',
+      tagline: 'The complete fixed digital collection',
+      price_minor: 10000,
+      currency: 'USD',
+      reward_title: 'Elite Creator Bundle',
+      reward_description: 'Access to twenty practical templates and a 90-day digital membership.'
+    }
   ];
 
-  const rewardIndex = Math.floor(Math.random() * messages.length);
-  const rewardAmounts = [50,100,150,200];
-  const reward = rewardAmounts[rewardIndex];
+  // ========== HELPERS ==========
+  const $ = s => document.querySelector(s);
+  let currentUser = null;
+  let authMode = 'login';
+  let toastTimer;
 
-  demoPoints += reward;
+  const money = (minor, currency = 'USD') =>
+    new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 2
+    }).format(minor / 100);
 
-  showModal(
-    "Congratulations!",
-    name + " opened successfully! " +
-    messages[rewardIndex] +
-    " Your remaining demo points: " + demoPoints
-  );
-
-  addHistory(name, reward);
-}
-
-function showModal(title,message) {
-  document.getElementById("resultTitle").textContent = title;
-  document.getElementById("resultMessage").textContent = message;
-  document.getElementById("resultModal").style.display = "flex";
-}
-
-function closeModal() {
-  document.getElementById("resultModal").style.display = "none";
-}
-
-function addHistory(box,reward) {
-
-  const history = document.getElementById("historyList");
-
-  if (history.querySelector("p")) {
-    history.innerHTML = "";
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
   }
 
-  const item = document.createElement("div");
-  item.className = "history-item";
+  function showModal(id) {
+    $('#' + id).hidden = false;
+    document.body.classList.add('modal-open');
+  }
 
-  const left = document.createElement("span");
-  left.textContent = box + " opened";
+  function closeModal(id) {
+    $('#' + id).hidden = true;
+    if (![...document.querySelectorAll('.modal-backdrop')].some(x => !x.hidden)) {
+      document.body.classList.remove('modal-open');
+    }
+  }
 
-  const right = document.createElement("span");
-  right.textContent = "+" + reward + " demo points";
-  right.style.color = "#e9bd53";
+  // ========== PRODUCTS ==========
+  function renderProducts() {
+    $('#productGrid').innerHTML = products.map((p, i) => `
+      <article class="product-card ${i === 1 ? 'featured' : ''}">
+        <div class="product-top">
+          <span class="product-symbol">${['✦', '⬡', '✧'][i]}</span>
+          ${i === 1 ? '<span class="popular">POPULAR</span>' : ''}
+        </div>
+        <div class="product-tier">${p.id.toUpperCase()} PACKAGE</div>
+        <h3>${p.name}</h3>
+        <p class="tagline">${p.tagline}</p>
+        <div class="price">
+          ${money(p.price_minor)}
+          <small>one-time</small>
+        </div>
+        <div class="reward-box">
+          <span class="reward-label">YOU WILL RECEIVE</span>
+          <b>${p.reward_title}</b>
+          <p>${p.reward_description}</p>
+        </div>
+        <button class="btn ${i === 1 ? 'btn-gold' : 'btn-outline'} full buy-btn"
+                data-product="${p.id}">
+          Choose package <span>→</span>
+        </button>
+      </article>
+    `).join('');
 
-  item.appendChild(left);
-  item.appendChild(right);
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!currentUser) {
+          setAuthMode('login');
+          showModal('authModal');
+          toast('Sign in first (preview mode)');
+          return;
+        }
+        toast('In the real version this redirects to NowPayments (BNB / USDT / ETH)');
+      });
+    });
+  }
 
-  history.prepend(item);
-}
+  // ========== AUTH ==========
+  function setAuthMode(mode) {
+    authMode = mode;
+    $('#authTitle').textContent = mode === 'login' ? 'Welcome back' : 'Create your account';
+    $('#authSubtitle').textContent = mode === 'login'
+      ? 'Sign in to view your orders and digital benefits.'
+      : 'Create an account to purchase and manage your digital bundles.';
+    $('#nameWrap').hidden = mode === 'login';
+    $('#nameWrap input').required = mode === 'register';
+    $('#authSubmit').textContent = mode === 'login' ? 'Sign in' : 'Create account';
+    $('#authSwitch').innerHTML = mode === 'login'
+      ? 'New here? <button type="button" class="link-button" id="switchAuth">Create an account</button>'
+      : 'Already registered? <button type="button" class="link-button" id="switchAuth">Sign in</button>';
+    $('#switchAuth').onclick = () => setAuthMode(mode === 'login' ? 'register' : 'login');
+    $('#authMessage').textContent = '';
+  }
 
-updateBalances();
+  $('#accountBtn').onclick = () => {
+    setAuthMode('login');
+    showModal('authModal');
+  };
+
+  $('#ordersBtn').onclick = () => {
+    showModal('accountModal');
+  };
+
+  $('#authForm').addEventListener('submit', e => {
+    e.preventDefault();
+    // Preview only – fake login
+    currentUser = {
+      name: 'Demo User',
+      email: 'demo@example.com'
+    };
+    closeModal('authModal');
+    updateNav();
+    toast(authMode === 'login' ? 'Signed in (preview)' : 'Account created (preview)');
+  });
+
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.onclick = () => closeModal(btn.dataset.close);
+  });
+
+  document.querySelectorAll('.modal-backdrop').forEach(modal => {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal(modal.id);
+    });
+  });
+
+  $('#logoutBtn').onclick = () => {
+    currentUser = null;
+    updateNav();
+    closeModal('accountModal');
+    toast('Signed out (preview)');
+  };
+
+  function updateNav() {
+    $('#accountBtn').hidden = !!currentUser;
+    $('#ordersBtn').hidden = !currentUser;
+  }
+
+  // ========== INIT ==========
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderProducts();
+  updateNav();
 </script>
-
 </body>
-</html>
+</html
